@@ -7,7 +7,15 @@
 <meta property="og:title" content="마왕군 — 공위의 서약"><meta property="og:description" content="왕은 죽었다. 그러나 그들의 충성은 끝나지 않았다."><meta property="og:type" content="website">
 <title>마왕군 — 공위의 서약 | PANDEMONIUM</title>
 <link rel="icon" href="./assets/emblem.svg" type="image/svg+xml"><link rel="stylesheet" href="./css/style.css">
-<script defer src="./js/config.js"></script><script defer src="./js/content.js"></script><script defer src="./js/app.js"></script>
+<script id="site-config">
+// 캐릭터 채팅 주소를 변경하려면 아래 chatUrl을 수정하세요.
+window.SITE_CONFIG = {
+  chatUrl: 'https://share.crack.wrtn.ai/d80qhul',
+  characterLinks: { laura: '', camula: '', claudia: '', luciana: '' },
+  initialVolume: 0.35
+};
+</script>
+<script defer src="./js/content.js"></script><script defer src="./js/app.js"></script>
 
 <!-- 인트로는 이 HTML 안에서 독립 화면으로 표시합니다. 기존 CSS/JS는 교체하지 않아도 됩니다. -->
 <style id="entry-styles">
@@ -82,13 +90,13 @@
 <div id="realm-panel" role="tabpanel" aria-labelledby="tab-pandemonium"><div class="realm-cover"><img id="realm-image" src="./assets/images/pandemonium.webp" alt="마왕성 판데모니움" loading="lazy" width="1408" height="576"><div><p class="eyebrow" id="realm-en"></p><h3 id="realm-name"></h3><p id="realm-intro"></p></div></div><p class="realm-description" id="realm-description"></p><div class="places-heading"><h4>성 안의 기록</h4><p>장소를 선택해 자세히 살펴보세요 <span aria-hidden="true">↗</span></p></div><div class="places-grid" id="places-grid"></div></div>
 </section>
 <section class="relic" id="relic" data-category="relic" hidden aria-labelledby="relic-title"><div class="relic-art"><img src="./assets/images/chalice.webp" alt="빛과 불길한 마력을 머금은 금단의 성물, 역천의 성배" loading="lazy" width="1408" height="576"></div><div class="relic-copy"><p class="eyebrow">04 / THE FORBIDDEN RELIC</p><p class="relic-kicker">생사의 법칙을 거스르는 단 하나의 열쇠</p><h2 id="relic-title">역천의 성배</h2><p class="relic-lead">죽은 자조차 돌아올 수 있다면,<br>그것은 기적인가. 금기인가.</p><p>인간들이 간직했던 불길한 마력의 성물. 사자(死者)의 생환이 생사의 법칙을 깨뜨린다고 판단한 대주교는, 위험한 성배를 봉인했다.</p><p>그 위치는 인간들 사이에 공공연한 비밀이었다. 그러나 성도가 함락된 지금, 위치와 능력을 아는 생존자는 당신뿐이다.</p><div class="ritual"><span>봉인된 성배</span><i aria-hidden="true">→</i><span>귀환의 제단</span><i aria-hidden="true">→</i><span>마왕의 부활</span></div><p class="relic-footnote">봉인된 정확한 장소는 아직 밝혀지지 않았다.<br>그 비밀을 알고 있는 것은, 당신이다.</p></div></section>
-<section class="epilogue section" id="begin" data-category="begin" hidden><p class="eyebrow">YOUR STORY BEGINS WHERE THEIR VICTORY ENDS</p><h2>멸망한 세계의 마지막 비밀.<br><em>그것은 당신에게 있다.</em></h2><p>라우라는 당신의 굴복을, 카뮬라는 당신의 귀속을,<br>클라우디아는 당신과의 투쟁을 원한다.<br>세 개의 시선이, 마지막 생존자를 향한다.</p><button class="button primary" data-start>이야기 시작하기 <span aria-hidden="true">↗</span></button><span class="availability" id="chat-availability">외부 캐릭터 채팅 · 연결 준비 중</span></section>
+<section class="epilogue section" id="begin" data-category="begin" hidden><p class="eyebrow">YOUR STORY BEGINS WHERE THEIR VICTORY ENDS</p><h2>멸망한 세계의 마지막 비밀.<br><em>그것은 당신에게 있다.</em></h2><p>라우라는 당신의 굴복을, 카뮬라는 당신의 귀속을,<br>클라우디아는 당신과의 투쟁을 원한다.<br>세 개의 시선이, 마지막 생존자를 향한다.</p><button class="button primary" data-start>이야기 시작하기 <span aria-hidden="true">↗</span></button><span class="availability" id="chat-availability">외부 캐릭터 채팅으로 이어집니다</span></section>
 </main>
 <footer><a class="brand" href="#home"><img src="./assets/emblem.svg" alt="" width="28" height="28"><span>마왕군<small>PANDEMONIUM</small></span></a><p>공위의 서약 <span>·</span> DARK FANTASY CHARACTER WORLD</p><div class="footer-links"><a href="#begin">이야기의 시작</a><a href="#home">처음으로 ↑</a></div></footer>
 <div class="audio-dock" aria-label="배경 음악 플레이어"><button id="music-toggle" aria-label="배경 음악 재생" aria-pressed="false"><span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="music-label">BGM OFF</span></button><label class="volume-control"><span class="sr-only">배경 음악 음량</span><input id="volume" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="배경 음악 음량"></label></div>
 <audio id="bgm" src="./assets/audio/pandemonium.mp3" loop preload="metadata"></audio>
 <dialog id="detail-dialog" aria-labelledby="detail-title"><button class="dialog-close" data-close aria-label="상세 창 닫기">×</button><div id="detail-body"></div></dialog>
-<dialog id="start-dialog" aria-labelledby="start-title"><button class="dialog-close" data-close aria-label="채팅 선택 닫기">×</button><div class="start-content"><p class="eyebrow">BEYOND THE GATES</p><h2 id="start-title">당신을 기다리는 이들</h2><p id="start-description">외부 캐릭터 채팅은 아직 준비 중입니다.<br>그들의 기록을 먼저 살펴보세요.</p><div id="start-options"></div><p class="start-note">연결된 채팅은 새 탭에서 열립니다.</p></div></dialog>
+<dialog id="start-dialog" aria-labelledby="start-title"><button class="dialog-close" data-close aria-label="채팅 선택 닫기">×</button><div class="start-content"><p class="eyebrow">BEYOND THE GATES</p><h2 id="start-title">당신을 기다리는 이들</h2><p id="start-description">함께할 인물을 선택하세요. 연결된 외부 캐릭터 채팅이 새 탭에서 열립니다.</p><div id="start-options"></div><p class="start-note">연결된 채팅은 새 탭에서 열립니다.</p></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </div><!-- /site-shell -->
 <p id="entry-audio-note" role="status" aria-live="polite" hidden></p>
